@@ -164,11 +164,11 @@ class EpubService(Service):
                     item_fragments = all_fragments.remove_all_by_visited_id(nav_item.idref)
 
                     if len(item_fragments) == 0:
+                        LOG.warning("Nav item has no fragments, so navigation might not work.")
                         LOG.warning("Spine item:\n%s", spine_item)
                         LOG.warning("Nav item:\n%s", nav_item)
                         LOG.warning("Processed nav_items:\n%s", list(reversed(reversed_nav_items)))
                         LOG.warning("Remaining fragments:\n%s", all_fragments.root)
-                        raise ValueError(f"Nav item has no fragments.")
 
                     item = NavigationItem(
                         idref=nav_item.idref,

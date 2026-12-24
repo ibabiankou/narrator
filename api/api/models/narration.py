@@ -32,7 +32,8 @@ class AudioTrack(BaseModel):
             chars_per_min=1000
     ) -> List["AudioTrack"]:
         if not fragment_groups:
-            raise ValueError("No fragments")
+            LOG.info("Got empty list of fragments to split into tracks...")
+            return []
 
         total_len = sum([group.length() for group in fragment_groups])
         num_tracks = max(1, math.floor(int(total_len / (target_track_duration_min * chars_per_min))))
